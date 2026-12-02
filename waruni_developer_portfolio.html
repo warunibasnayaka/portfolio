@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waruni.dev | Information Systems & Full-Stack Portfolio</title>
+    
+    <!-- Google Fonts: Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        slateDark: '#0a0f1c',
+                        cardDark: '#111827',
+                        skyAccent: '#38bdf8',
+                        indigoAccent: '#818cf8',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Glassmorphism Refinements */
+        body {
+            background-color: #0a0f1c;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        .glass-nav {
+            background: rgba(10, 15, 28, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            transition: all 0.3s ease;
+        }
+        .gradient-btn:hover {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ambient Background Grid */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div class="fixed bottom-[10%] right-[-5%] w-[28rem] h-[28rem] bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- 1. STICKY GLASSMORPHIC NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2 group">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-slate-950 font-mono font-bold text-lg shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        W
+                    </span>
+                    <span class="font-mono font-bold text-xl tracking-tight text-white">
+                        Waruni<span class="text-sky-400">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-sky-400 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-sky-400 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-sky-400 transition-colors">Projects</a>
+                    <a href="#education" class="hover:text-sky-400 transition-colors">Education</a>
+                    <a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <button onclick="openModal('cvModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-slate-800/90 hover:bg-slate-700 border border-sky-400/30 hover:border-sky-400 flex items-center gap-2 transition-all shadow-sm">
+                        <i class="fa-solid fa-file-arrow-down text-sky-400"></i>
+                        <span>Download CV</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-700/60 focus:outline-none">
+                        <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-sky-400 font-medium">About</a>
+            <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-sky-400 font-medium">Skills</a>
+            <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-sky-400 font-medium">Projects</a>
+            <a href="#education" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-sky-400 font-medium">Education</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-sky-400 font-medium">Contact</a>
+            <div class="pt-2">
+                <button onclick="openModal('cvModal')" class="w-full py-3 rounded-xl text-sm font-semibold text-white gradient-btn flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <span>Download CV</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="pt-28 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <!-- Role Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+                    </span>
+                    <span>Open to Internships: Software Engineering | Business Analysis | IT Analysis</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                    Hi, I'm <span class="gradient-text">Waruni</span> — Building Scalable Web Systems & Data-Driven Solutions.
+                </h1>
+
+                <!-- Concise Bio -->
+                <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Dual-degree undergraduate pursuing <strong class="text-slate-200 font-medium">BSc (Hons) in Information Systems</strong> at Sabaragamuwa University of Sri Lanka and <strong class="text-slate-200 font-medium">BIT (Final Year)</strong> at UCSC. Passionate about full-stack web engineering, system architecture, and translating business needs into impactful digital products.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-white gradient-btn flex items-center justify-center gap-2 shadow-lg">
+                        <span>View My Projects</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-sky-400/50 flex items-center justify-center gap-2 transition-all">
+                        <span>Get In Touch</span>
+                        <i class="fa-regular fa-paper-plane text-sm text-sky-400"></i>
+                    </a>
+                </div>
+
+                <!-- Social Links -->
+                <div class="pt-4 flex items-center justify-center lg:justify-start gap-4">
+                    <span class="text-xs font-mono uppercase tracking-wider text-slate-500">Connect:</span>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 hover:text-sky-400 text-slate-400 flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-github text-lg"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 hover:text-sky-400 text-slate-400 flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-linkedin-in text-lg"></i>
+                    </a>
+                    <a href="#contact" aria-label="Email" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400/60 hover:text-sky-400 text-slate-400 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-envelope text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right-Side Visual: Stylized Code-Editor Card -->
+            <div class="lg:col-span-5 animate-float">
+                <div class="rounded-2xl bg-[#0d1323] border border-slate-700/70 shadow-2xl shadow-sky-500/10 overflow-hidden">
+                    <!-- Terminal Top Bar -->
+                    <div class="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                        </div>
+                        <div class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                            <i class="fa-brands fa-js text-amber-400"></i>
+                            <span>waruni.profile.js</span>
+                        </div>
+                        <div class="w-8"></div>
+                    </div>
+
+                    <!-- Code Content -->
+                    <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                        <pre class="text-slate-300"><code><span class="text-indigo-400">const</span> <span class="text-sky-300">developerProfile</span> = {
+  <span class="text-slate-400">name:</span> <span class="text-emerald-400">"Waruni"</span>,
+  <span class="text-slate-400">location:</span> <span class="text-emerald-400">"Sri Lanka 🇱🇰"</span>,
+  <span class="text-slate-400">education:</span> [
+    <span class="text-emerald-400">"BSc (Hons) Information Systems - SUSL"</span>,
+    <span class="text-emerald-400">"BIT (Final Year) - UCSC"</span>
+  ],
+  <span class="text-slate-400">stack:</span> [
+    <span class="text-amber-300">"PHP (MVC)"</span>, <span class="text-amber-300">"MySQL"</span>, <span class="text-amber-300">"JavaScript"</span>,
+    <span class="text-amber-300">"Tailwind CSS"</span>, <span class="text-amber-300">"Bootstrap 5"</span>
+  ],
+  <span class="text-slate-400">focus:</span> [
+    <span class="text-sky-300">"Full-Stack Web Engineering"</span>,
+    <span class="text-sky-300">"System & Business Analysis"</span>,
+    <span class="text-sky-300">"UI/UX & Digital Media"</span>
+  ],
+  <span class="text-slate-400">status:</span> <span class="text-emerald-400 font-semibold">"Ready for Internship 🚀"</span>
+};</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT & CORE FOCUS SECTION -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="mb-12">
+            <p class="font-mono text-sky-400 text-sm mb-2">01. // WHO I AM</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Bridging Technology, Business & Design</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Narrative Column -->
+            <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
+                <p>
+                    I am an enthusiastic Information Systems and Information Technology undergraduate with a strong foundation in full-stack web development, relational database design, and structured system analysis. Balancing two rigorous computing degrees at <span class="text-sky-400 font-medium">Sabaragamuwa University of Sri Lanka</span> and the <span class="text-indigo-400 font-medium">University of Colombo School of Computing (UCSC)</span> has sharpened my problem-solving discipline and adaptability.
+                </p>
+                <p>
+                    Beyond writing clean, secure backend code in <span class="text-white font-medium">PHP (MVC) & MySQL</span>, I enjoy analyzing business workflows, modeling requirements (ERD/UML), and crafting intuitive user interfaces. Whether building a multi-module academy management system or designing cohesive digital brand assets, I focus on creating solutions that are both technically sound and user-friendly.
+                </p>
+            </div>
+
+            <!-- 3 Highlight Focus Cards -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg">Dual Degree Undergraduate</h3>
+                        <p class="text-slate-400 text-sm mt-1">Combining Information Systems (SUSL) & BIT (UCSC) for strong analytical and technical depth.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 shrink-0">
+                        <i class="fa-solid fa-layer-group text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg">Full-Stack MVC Architecture</h3>
+                        <p class="text-slate-400 text-sm mt-1">Experienced in building modular, role-based web applications with secure database operations.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg">UI/UX & Digital Content</h3>
+                        <p class="text-slate-400 text-sm mt-1">Blending responsive frontend styling with brand identity design and modern AI workflows.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TECHNICAL SKILLS & TOOLS GRID -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="mb-12">
+            <p class="font-mono text-sky-400 text-sm mb-2">02. // TECH STACK & CAPABILITIES</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Technical Skills & Tools</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Category 1: Backend & Databases -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                        <i class="fa-solid fa-server text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Backend & Databases</h3>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">PHP (MVC Architecture)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">MySQL</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">REST APIs</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">Parameterized Queries (PDO/MySQLi)</span>
+                </div>
+            </div>
+
+            <!-- Category 2: Frontend & Styling -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                        <i class="fa-solid fa-code text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Frontend & Styling</h3>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">HTML5</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">CSS3</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">JavaScript (ES6+)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">jQuery</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">Bootstrap 5</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">Tailwind CSS</span>
+                </div>
+            </div>
+
+            <!-- Category 3: Business Analysis & Tools -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                        <i class="fa-solid fa-diagram-project text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Business Analysis & Dev Tools</h3>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">System Analysis & Design</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">ERD & UML Modeling</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">Git & GitHub</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">XAMPP</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">InfinityFree Hosting</span>
+                </div>
+            </div>
+
+            <!-- Category 4: Design & Creative AI -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
+                        <i class="fa-solid fa-palette text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Design & Creative AI</h3>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">Adobe Photoshop</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">Canva</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">UI/UX Prototyping</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 text-sm font-medium">Generative AI Workflows</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <p class="font-mono text-sky-400 text-sm mb-2">03. // SELECTED WORKS</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Projects</h2>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 gap-1">
+                <button onclick="filterProjects('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-slate-950 transition-all">
+                    All
+                </button>
+                <button onclick="filterProjects('fullstack', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                    Full-Stack Web
+                </button>
+                <button onclick="filterProjects('design', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                    UI/UX & Media
+                </button>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+            
+            <!-- Project 1 -->
+            <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="fullstack">
+                <div>
+                    <!-- Stylized Header Banner -->
+                    <div class="h-44 bg-gradient-to-br from-sky-900/60 via-slate-900 to-indigo-900/60 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-center z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-500/20 text-sky-300 border border-sky-400/30">Full-Stack Web</span>
+                            <i class="fa-solid fa-school text-2xl text-sky-400/80"></i>
+                        </div>
+                        <div class="z-10">
+                            <span class="text-xs font-mono text-slate-400">13-Module Enterprise System</span>
+                            <h3 class="text-xl font-bold text-white leading-snug">Smart Learn Academy</h3>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-sky-400/10 blur-xl"></div>
+                    </div>
+
+                    <!-- Description & Tech Tags -->
+                    <div class="p-6 space-y-4">
+                        <h4 class="text-sm font-semibold text-sky-400">Tuition Institute Management System</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Comprehensive 13-module web application featuring multi-role authentication, student & teacher onboarding, attendance tracking, monthly fee & lesson-pack billing, and analytics reporting.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 font-mono text-xs">PHP MVC</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 font-mono text-xs">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 font-mono text-xs">Bootstrap</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 font-mono text-xs">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 font-mono text-xs">SweetAlert2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Links -->
+                <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                    <button onclick="openProjectLinkModal('Smart Learn Academy — Live Demo')" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        <span>Live Demo</span>
+                    </button>
+                    <button onclick="openProjectLinkModal('Smart Learn Academy — Source Code')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Source Code</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="fullstack">
+                <div>
+                    <!-- Stylized Header Banner -->
+                    <div class="h-44 bg-gradient-to-br from-indigo-900/60 via-slate-900 to-cyan-900/50 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-center z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Full-Stack Web</span>
+                            <i class="fa-solid fa-plane-departure text-2xl text-indigo-400/80"></i>
+                        </div>
+                        <div class="z-10">
+                            <span class="text-xs font-mono text-slate-400">Hospitality & Booking Platform</span>
+                            <h3 class="text-xl font-bold text-white leading-snug">Cinnamon Crown Tours</h3>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-indigo-400/10 blur-xl"></div>
+                    </div>
+
+                    <!-- Description & Tech Tags -->
+                    <div class="p-6 space-y-4">
+                        <h4 class="text-sm font-semibold text-indigo-400">Travel Agency & Booking Platform</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            End-to-end tour package showcase and reservation system equipped with a custom admin dashboard for managing itineraries, customer inquiries, and bookings seamlessly.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-300 font-mono text-xs">PHP</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-300 font-mono text-xs">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-300 font-mono text-xs">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-300 font-mono text-xs">jQuery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Links -->
+                <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                    <button onclick="openProjectLinkModal('Cinnamon Crown Tours — Live Demo')" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        <span>Live Demo</span>
+                    </button>
+                    <button onclick="openProjectLinkModal('Cinnamon Crown Tours — Source Code')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Source Code</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="design">
+                <div>
+                    <!-- Stylized Header Banner -->
+                    <div class="h-44 bg-gradient-to-br from-purple-900/50 via-slate-900 to-sky-900/50 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-center z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/20 text-purple-300 border border-purple-400/30">UI/UX & Media</span>
+                            <i class="fa-solid fa-pen-nib text-2xl text-purple-400/80"></i>
+                        </div>
+                        <div class="z-10">
+                            <span class="text-xs font-mono text-slate-400">Creative Visual Systems</span>
+                            <h3 class="text-xl font-bold text-white leading-snug">Brand Identity & Media Campaigns</h3>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-purple-400/10 blur-xl"></div>
+                    </div>
+
+                    <!-- Description & Tech Tags -->
+                    <div class="p-6 space-y-4">
+                        <h4 class="text-sm font-semibold text-purple-400">Visual Branding & Digital Strategy</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Visual branding systems, official letterheads, event banners, and high-engagement digital content campaigns crafted for educational institutes and regional events.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-purple-300 font-mono text-xs">Adobe Photoshop</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-purple-300 font-mono text-xs">Canva</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-purple-300 font-mono text-xs">Digital Strategy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Links -->
+                <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                    <button onclick="openProjectLinkModal('Brand Identity Showcase — Portfolio Gallery')" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        <span>Live Demo</span>
+                    </button>
+                    <button onclick="openProjectLinkModal('Design Assets & Case Study')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Source Code</span>
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 6. EDUCATION & MILESTONES TIMELINE -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
+        <div class="mb-12">
+            <p class="font-mono text-sky-400 text-sm mb-2">04. // ACADEMIC JOURNEY</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Education & Milestones</h2>
+        </div>
+
+        <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-10">
+            
+            <!-- Milestone 1 -->
+            <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-sky-400/20"></span>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-500/15 text-sky-300 border border-sky-400/30">Undergraduate • Present</span>
+                        <span class="text-xs font-mono text-slate-400">Belihuloya, Sri Lanka</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">BSc (Hons) in Information Systems</h3>
+                    <p class="text-sky-400 font-medium text-sm mt-0.5">Faculty of Computing, Sabaragamuwa University of Sri Lanka (SUSL)</p>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                        Focusing on Enterprise Systems, Business Process Modeling, Database Management Systems, Software Engineering, and IT Project Management.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-indigo-400/20"></span>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">Final Year / Level 3 • Present</span>
+                        <span class="text-xs font-mono text-slate-400">Colombo, Sri Lanka</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Bachelor of Information Technology (BIT)</h3>
+                    <p class="text-indigo-400 font-medium text-sm mt-0.5">University of Colombo School of Computing (UCSC)</p>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                        Specializing in full-stack software development, web application security, object-oriented design, and capstone software engineering project execution.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-slate-500/20"></span>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">Secondary Education</span>
+                        <span class="text-xs font-mono text-slate-400">Sri Lanka</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">G.C.E. Advanced Level & Ordinary Level Achievements</h3>
+                    <p class="text-slate-300 font-medium text-sm mt-0.5">Strong Analytical & Academic Foundation</p>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                        Demonstrated consistent academic excellence, leadership in school IT & media societies, and analytical problem-solving skills.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="mb-12">
+            <p class="font-mono text-sky-400 text-sm mb-2">05. // LET'S COLLABORATE</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Get In Touch</h2>
+            <p class="text-slate-400 mt-2 max-w-2xl">
+                Currently seeking internship opportunities in Software Engineering, Business Analysis, or IT Analysis. Feel free to reach out for roles, collaborations, or a friendly chat!
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Direct Contact Cards -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-envelope text-xl"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-mono text-slate-400">Email Address</p>
+                        <a href="mailto:waruni.dev@example.com" class="text-white font-semibold hover:text-sky-400 transition-colors truncate block">waruni.dev@example.com</a>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-linkedin-in text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono text-slate-400">LinkedIn</p>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-indigo-400 transition-colors">linkedin.com/in/waruni-dev</a>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-700/40 text-slate-200 flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-github text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono text-slate-400">GitHub</p>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-sky-400 transition-colors">github.com/waruni-dev</a>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-location-dot text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-mono text-slate-400">Location</p>
+                        <p class="text-white font-semibold">Sri Lanka (Open to Remote & Hybrid)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Message Form -->
+            <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8">
+                <form id="contactForm" class="space-y-5" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="senderName" class="block text-sm font-medium text-slate-300 mb-1.5">Your Name</label>
+                            <input type="text" id="senderName" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors">
+                        </div>
+                        <div>
+                            <label for="senderEmail" class="block text-sm font-medium text-slate-300 mb-1.5">Your Email</label>
+                            <input type="email" id="senderEmail" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-slate-300 mb-1.5">Subject</label>
+                        <input type="text" id="subject" required placeholder="Internship Opportunity / Project Inquiry" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-slate-300 mb-1.5">Message</label>
+                        <textarea id="message" rows="4" required placeholder="Hi Waruni, we'd love to discuss an internship role..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors"></textarea>
+                    </div>
+
+                    <!-- Form Feedback Alert Box -->
+                    <div id="formFeedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white gradient-btn flex items-center justify-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send Message</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH FREE HOST GUIDE TRIGGER -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/60 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <a href="#home" class="font-mono font-bold text-lg text-white">
+                    Waruni<span class="text-sky-400">.dev</span>
+                </a>
+                <p class="text-slate-500 text-sm mt-1">
+                    © <span id="currentYear"></span> Waruni. Crafted with Tailwind CSS & Modern Web Standards.
+                </p>
+            </div>
+
+            <!-- Interactive Host & Export Helper Button -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="downloadStandaloneHTML()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-download text-sky-400"></i>
+                    <span>Download index.html</span>
+                </button>
+                <button onclick="openModal('hostGuideModal')" class="px-4 py-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>How to Edit & Free Host Guide</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         CUSTOM MODALS (No native alert() used)
+    =========================================== -->
+
+    <!-- Modal 1: Download CV Customizer Info -->
+    <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-sky-400"></i>
+                    <span>Link Your CV PDF</span>
+                </h3>
+                <button onclick="closeModal('cvModal')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">
+                To enable instant CV downloads on your live site:
+            </p>
+            <ol class="list-decimal list-inside text-slate-400 text-sm space-y-2">
+                <li>Place your CV file (e.g., <code class="text-sky-300 font-mono">Waruni_CV.pdf</code>) in the same folder as <code class="text-sky-300 font-mono">index.html</code>.</li>
+                <li>Replace the navbar CV button with:<br>
+                    <code class="block mt-1 p-2 rounded-lg bg-slate-950 text-xs text-emerald-400 font-mono overflow-x-auto">&lt;a href="Waruni_CV.pdf" download&gt;Download CV&lt;/a&gt;</code>
+                </li>
+            </ol>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeModal('cvModal')" class="px-5 py-2 rounded-xl bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 transition-colors">
+                    Got It!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Project Link Placeholder Info -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="projectModalTitle" class="text-lg font-bold text-white">Project Link</h3>
+                <button onclick="closeModal('projectModal')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">
+                This button is ready to be connected to your live deployment (e.g., InfinityFree, Vercel) or GitHub repository URL.
+            </p>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+                <span class="text-slate-500">// Example replacement in index.html:</span><br>
+                &lt;a href="<span class="text-sky-400">https://github.com/your-username/repo</span>" target="_blank"&gt;
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeModal('projectModal')" class="px-5 py-2 rounded-xl bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Free Hosting & Edit Guide -->
+    <div id="hostGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-rocket text-sky-400"></i>
+                    <span>How to Edit & Host for Free</span>
+                </h3>
+                <button onclick="closeModal('hostGuideModal')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-300">
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
+                    <h4 class="font-bold text-sky-400">Step 1: Download & Customize</h4>
+                    <p class="text-slate-400">Click <strong>"Download index.html"</strong> in the footer. Open it in VS Code to update your real email, LinkedIn, GitHub links, and project URLs.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
+                    <h4 class="font-bold text-indigo-400">Option A: Host on GitHub Pages (100% Free)</h4>
+                    <ol class="list-decimal list-inside text-slate-400 space-y-1">
+                        <li>Create a new GitHub repository named <code class="text-slate-200">waruni-portfolio</code> (or <code class="text-slate-200">yourusername.github.io</code>).</li>
+                        <li>Upload your <code class="text-slate-200">index.html</code> file and your <code class="text-slate-200">Waruni_CV.pdf</code>.</li>
+                        <li>Go to <strong>Settings → Pages</strong>, select the <code class="text-slate-200">main</code> branch, and click <strong>Save</strong>. Your site will be live in ~1 minute!</li>
+                    </ol>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
+                    <h4 class="font-bold text-emerald-400">Option B: Instant Drag & Drop on Netlify</h4>
+                    <p class="text-slate-400">Put <code class="text-slate-200">index.html</code> inside a folder, visit <strong>app.netlify.com/drop</strong>, and drag your folder onto the page for an instant free HTTPS link.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+                <button onclick="downloadStandaloneHTML()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download index.html Now</span>
+                </button>
+                <button onclick="closeModal('hostGuideModal')" class="px-5 py-2.5 rounded-xl gradient-btn text-white font-semibold text-sm">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERACTIVITY
+    =========================================== -->
+    <script>
+        // Set Current Year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Hamburger Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Project Category Filter Logic
+        function filterProjects(category, clickedBtn) {
+            // Update active button state
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950');
+                btn.classList.add('text-slate-300');
+            });
+            clickedBtn.classList.remove('text-slate-300');
+            clickedBtn.classList.add('bg-sky-500', 'text-slate-950');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Modal Controls
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openProjectLinkModal(title) {
+            document.getElementById('projectModalTitle').textContent = title;
+            openModal('projectModal');
+        }
+
+        // Close modals on backdrop click
+        ['cvModal', 'projectModal', 'hostGuideModal'].forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('click', (e) => {
+                if (e.target === el) closeModal(id);
+            });
+        });
+
+        // Contact Form Validation & Confirmation
+        const contactForm = document.getElementById('contactForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name || !email || !subject || !message) {
+                showFeedback('Please fill in all fields before sending your message.', 'error');
+                return;
+            }
+
+            if (!emailPattern.test(email)) {
+                showFeedback('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            showFeedback(`Thank you, ${name}! Your message has been received. I'll get back to you soon.`, 'success');
+            contactForm.reset();
+        });
+
+        function showFeedback(text, type) {
+            formFeedback.textContent = text;
+            formFeedback.classList.remove('hidden', 'bg-rose-500/15', 'text-rose-300', 'border-rose-500/30', 'bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/30');
+            formFeedback.classList.add('border');
+            
+            if (type === 'error') {
+                formFeedback.classList.add('bg-rose-500/15', 'text-rose-300', 'border-rose-500/30');
+            } else {
+                formFeedback.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/30');
+            }
+        }
+
+        // Download Standalone HTML File Feature
+        function downloadStandaloneHTML() {
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
